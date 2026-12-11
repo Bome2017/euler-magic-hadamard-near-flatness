@@ -1,0 +1,222 @@
+\section{Elliptic curves and prescribed flatness windows}\label{sec:genus}
+
+A positive-rank elliptic curve through a flat point gives rational Euler
+matrices in every sufficiently small prescribed window, provided the
+normalized squared entries have distinct first derivatives. The density
+statement matters here: an arbitrary sequence of rational points approaching
+the flat point can leave gaps between successive values of the flatness.
+
+\begin{theorem}[Prescribed windows on an elliptic curve]\label{thm:prescribed}
+Let \(E/\mathbb Q\) be an elliptic curve of positive Mordell--Weil rank with
+origin \(O\), and let \(n\ge2\), \(N=n^2\). Suppose a rational map defined
+over \(\mathbb Q\) gives projective Euler matrices of order \(n\) on \(E\).
+Assume the map admits a regular local representative \(X\) near \(O\) with
+positive Gram scalar \(\gamma(O)\) and flat normalized energies
+\(e_i(O)=1/n\), where \(e_i=X_i^2/\gamma\) and \(i\) ranges over the \(N\)
+cells. For a real analytic local parameter \(s\) with \(s(O)=0\), write
+\[
+  ne_i(s)=1+\alpha_i s+O(s^2),\qquad
+  A=\max_i|\alpha_i|,\quad g=\min_{i\ne j}|\alpha_i-\alpha_j|,
+  \quad R=\max_i\alpha_i-\min_i\alpha_i.
+\]
+Suppose \(g>0\), and put \(c_*=(N-1)g/(2A)\).
+For each \(0<c<c_*\) there exists \(\varepsilon_0>0\) such that, for
+every real \(0<\varepsilon<\varepsilon_0\), infinitely many projectively
+distinct proper integer Euler matrices on the image satisfy
+\[
+       F(M)<\varepsilon,\qquad
+       \Delta(M)>c\,U_n(\varepsilon),\qquad
+       U_n(\varepsilon)=\frac{2\varepsilon}{n(N-1)}.
+\]
+One may choose \(M_\varepsilon\) for every sufficiently small
+\(\varepsilon>0\) with
+\[
+ \frac{F(M_\varepsilon)}{\varepsilon}\longrightarrow1,\qquad
+ \frac{\Delta(M_\varepsilon)}{U_n(\varepsilon)}\longrightarrow c_*
+ \quad(\varepsilon\downarrow0).
+\]
+Along the punctured real branch, \(\Delta/F\to g/(nA)\) and
+\((N-1)\Delta/W\to(N-1)g/R\), where \(W=\max_i e_i-\min_i e_i\).
+\end{theorem}
+
+\begin{proof}
+The identity component of \(E(\mathbb R)\) is a circle, and the component
+group has order at most two \cite{SilvermanArithmetic}. If \(T\in E(\mathbb Q)\)
+has infinite order, \(2T\) is an irrational rotation in this circle. Its
+multiples meet every open arc infinitely often. We use the positive side of
+the chart \(s\). Since there are finitely many entries and pairs, the Taylor
+remainders have a common bound on a sufficiently small arc. This gives
+\[
+ F=A s+O(s^2),\qquad
+ \Delta=(g/n)s+O(s^2),\qquad
+ W=(R/n)s+O(s^2)\qquad(s\downarrow0).
+\]
+On both sides the corresponding leading terms use \(|s|\). In particular
+all entries are nonzero and all squares are distinct for sufficiently small
+\(s\ne0\). Since \(g>0\), some \(e_i\) has nonzero derivative and is strictly
+monotone in a neighbourhood of \(O\). Distinct points in that neighbourhood
+therefore give distinct projective matrix classes.
+
+For each sufficiently small real \(\varepsilon>0\), take the open interval
+\[
+ \frac{\varepsilon}{A}(1-2\sqrt{\varepsilon})
+   <s<\frac{\varepsilon}{A}(1-\sqrt{\varepsilon}).
+\]
+It corresponds to a nonempty arc met by infinitely many rational points.
+Throughout that interval the margin between \(As\) and \(\varepsilon\)
+is at least \(\varepsilon^{3/2}\), whereas the error in \(F\) is
+\(O(\varepsilon^2)\). Thus \(F<\varepsilon\) everywhere on the arc, and
+\(F/\varepsilon\to1\) and \(\Delta/U_n(\varepsilon)\to c_*\) uniformly
+over these arcs. Any choice of a rational point on each arc gives the
+claimed limits and eventually the strict inequality for each fixed \(c<c_*\).
+Clearing the finitely many rational denominators of a matrix preserves its
+normalized energies. No rounding of its entries is required.
+\end{proof}
+
+The three ratios have different denominators: \(c_*\) is the limiting
+efficiency relative to \(U_n(F)\) on the branch, and the theorem attains
+this same limit for the prescribed windows through its choice of points.
+The ratio using the actual span \(W\) can be larger. The tangent data
+provide an attainable limit for this construction; other curves and
+matrices can have different efficiencies. The density proof gives no bound
+on the multiple of \(T\), the height of the integer matrix, or an explicit
+range of \(\varepsilon\).
+
+\subsection{A quaternionic matrix map}
+
+Let \(H\) be a rational Hadamard matrix with entries \(\pm1\), of order
+\(n\) divisible by four. On \(n/4\) copies of the quaternion basis,
+let \(J_1,J_2,J_3\) denote left multiplication by the three imaginary
+units. Conjugate them by a rational orthogonal matrix \(Q\), setting
+\(K_r=QJ_rQ^t\). Skew symmetry, \(K_r^2=-I\), and pairwise anticommutation
+give, identically in \(a\),
+\[
+ X(a)=\left(a_0I+\sum_{r=1}^3a_r K_r\right)H,\qquad
+ X(a)X(a)^t=n(a_0^2+a_1^2+a_2^2+a_3^2)I.
+\]
+Subtract this Gram scalar from each of the two diagonal square sums to
+obtain quadratic forms \(a^tG_Da\) and \(a^tG_Aa\). Their common
+projective zero locus \(C\subset\mathbb P^3\) contains \(e_0=[1:0:0:0]\),
+where \(X(e_0)=H\).
+
+If \(\det(xG_D-yG_A)\) is a squarefree binary quartic, \(C\) is a smooth
+complete intersection of genus one. Indeed the pencil has a nonsingular
+member, and the second independent quadric cuts out a complete intersection.
+At a singular base point \(v\), some pencil member \(B\) would satisfy
+\(Bv=0\). Its adjugate would vanish or be proportional to \(vv^t\);
+either way both partial derivatives of the determinant vanish there since
+\(v^tG_Dv=v^tG_Av=0\). This contradicts squarefreeness. The genus follows
+by adjunction for a smooth complete intersection of two quadrics in
+\(\mathbb P^3\).
+
+For \(J=D,A\) write \(a^tG_Ja=a_0\ell_J(d)+q_J(d)\), with
+\(d=(a_1,a_2,a_3)^t\). Projection from \(e_0\) gives the plane cubic
+\[
+ f(d)=q_D(d)\ell_A(d)-q_A(d)\ell_D(d)=0,\qquad
+ d\longmapsto[-q_D(d):\ell_D(d)d].
+\]
+The displayed inverse holds wherever its four coordinates are not all zero.
+Projection embeds the smooth elliptic quartic into the plane by the complete
+linear system of hyperplane sections through \(e_0\), of degree three. Its
+origin \(O\) represents the tangent direction at \(e_0\).
+Set \(u_J=((G_J)_{01},(G_J)_{02},(G_J)_{03})\), so
+\(\ell_J(d)=2u_J\cdot d\). With \(w=u_D\times u_A\), the origin is \(O=[w]\).
+The condition \(q_D(O)\ne0\) makes the inverse regular at \(O\) with
+value \(e_0\). Choose the scale of the local parameter by
+\(a_0=1,\ d=s w+O(s^2)\). Then the slopes in Theorem~\ref{thm:prescribed}
+are exactly
+\[
+      \alpha_{ij}=2H_{ij}\Bigl(\sum_{r=1}^3 w_r K_rH\Bigr)_{ij}.
+\]
+Replacing \(w\) by a nonzero scalar multiple rescales the slopes together
+and preserves all three limiting ratios.
+
+\subsection{Five certified Paley curves}\label{subsec:elliptic-certificates}
+
+Use the skew Paley matrix of order \(q+1\) with indices
+\(\infty,0,1,\ldots,q-1\), in that order. Its diagonal and its off-diagonal
+first row are \(+1\), its off-diagonal first column is \(-1\), and the
+entry in distinct finite indices \(x,y\) is the Legendre symbol
+\(\bigl(\frac{y-x}{q}\bigr)\). Each certificate supplies an integer
+skew matrix \(S\), which fixes \(Q=(I-S)(I+S)^{-1}\) over \(\mathbb Q\).
+Thus reproducing a curve from its certificate requires no random choice.
+The diagonal sums use this specified labeling.
+
+\begin{corollary}\label{cor:elliptic-five}
+For each \(n\in\{12,20,44,60,68\}\), Theorem~\ref{thm:prescribed} applies
+at the naturally labeled skew Paley matrix, with the limiting efficiencies
+in Table~\ref{tab:elliptic-ratios}. There exists \(\varepsilon_0>0\) such
+that for every one of these five orders and every \(0<\varepsilon<\varepsilon_0\)
+there are infinitely many projectively distinct proper primitive integer
+Euler matrices satisfying all three inequalities
+\[
+  F(M)<\varepsilon,\qquad
+  \Delta(M)>0.00016\,U_n(\varepsilon),\qquad
+  \Delta(M)>10^{-9}\varepsilon.
+\]
+\end{corollary}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\hline
+\(n\) & seed & distinct slopes & \(c_*\) & \(\lim\Delta/F\)
+ & \(\lim (n^2-1)\Delta/W\)\\
+\hline
+12 & 3 & 144  & \(0.025432052\) & \(2.9641087\times10^{-5}\) & \(0.027660603\)\\
+20 & 0 & 400  & \(0.002754602\) & \(6.9037643\times10^{-7}\) & \(0.0028381903\)\\
+44 & 0 & 1936 & \(0.00024810088\) & \(5.8280686\times10^{-9}\) & \(0.00026382060\)\\
+60 & 0 & 3600 & \(0.00023483890\) & \(2.1750384\times10^{-9}\) & \(0.00025150679\)\\
+68 & 0 & 4624 & \(0.00016068410\) & \(1.0222805\times10^{-9}\) & \(0.00016126704\)\\
+\hline
+\end{tabular}
+\caption{Rounded limiting ratios for the five specified curves. The seed identifies
+the archived matrix \(S\). The fourth column uses the centered packing bound
+\(U_n(F)\); the sixth uses the actual energy span.}
+\label{tab:elliptic-ratios}
+\end{table}
+
+\begin{proof}
+For each row the exact certificate checks four facts: the quartic determinant
+is squarefree of degree four, \(q_D(O)\ne0\), the \(n^2\) tangent slopes
+are distinct, and \(k\tau\ne O\) for \(1\le k\le12\). Here \(\tau\) is
+the residual intersection of the tangent at \(O\) with the cubic.
+With \(O\) as the group identity, the last check suffices for infinite
+order by Mazur's torsion theorem \cite{Mazur1977}. The first two checks give a
+smooth genus-one curve with a rational origin and a regular lift there. The third
+check gives \(g>0\).
+
+The two numerical bounds follow by strict comparisons of the exact rational
+slopes. For example the order-12 and order-20 values of \(c_*\) are
+\[ \frac{5747599}{225998236}\quad\text{and}\quad \frac{175778030791125273}{63812497292332058570}, \]
+respectively. Among the five orders, order 68 gives the smallest limits of
+both \(\Delta/U_n(F)\) and \(\Delta/F\). Its exact limits exceed
+\(0.00016\) and \(10^{-9}\), respectively. In particular
+\[
+  \max\left\{0.00016,\ \frac{n(n^2-1)}{2}\times10^{-9}\right\}<c_*
+\]
+for each row. Theorem~\ref{thm:prescribed} now gives the simultaneous
+strict inequalities. The minimum of the five resulting window thresholds
+is positive. After clearing denominators, divide by the common divisor of
+the entries to obtain a primitive integer representative in each class.
+\end{proof}
+
+The supplementary certificates for \(q=11,19,43,59,67\) contain \(S\),
+the projected cubic, \(O\), and \(\tau\). Duet's archive records
+characteristic-zero group calculations. The compact replay reconstructs
+the rational tangent ratios and uses good reduction to test the multiples:
+modulo 101 for the first two orders, and modulo \(10000019\), \(10000103\)
+and \(10000141\) for the last three, respectively. The latter reductions
+give \(q_D(O)=4850439,9039410,8560762\) with the supplied normalization.
+For each of the three larger orders the checker compares the cubic and
+projective points with the archived input, checks smoothness, and records
+all twelve reduced multiples. Reduction at a good prime respects the
+group law. The absence of all twelve zero multiples proves rank at least one;
+the exact Mordell--Weil ranks remain undetermined.
+
+The order-12 point \(5\tau\) also has an archived integer representative.
+Its Gram scalar has 7,552 decimal digits and its flatness is approximately
+\(0.2817\). The theorem supplies existence for arbitrarily small windows
+at all five orders; it gives neither small-height representatives nor an
+order-independent conclusion beyond this finite set.

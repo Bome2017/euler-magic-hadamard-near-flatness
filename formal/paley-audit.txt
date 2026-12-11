@@ -1,0 +1,19 @@
+Lean (version 4.32.2, x86_64-apple-darwin24.6.0, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Source scan passed; the locked manifest has zero external packages.
+Build completed successfully (3 jobs).
+replaying Paley12
+'HadamardEuler.Paley12.square11_spec' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Paley12.hadamard_signs' depends on axioms: [propext]
+'HadamardEuler.Paley12.hadamard_gram' depends on axioms: [propext]
+'HadamardEuler.Paley12.hadamard_skew_form' depends on axioms: [propext]
+'HadamardEuler.Paley12.base_energies' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Paley12.jacobian_pivots' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Paley12.jacobian_minor' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Paley12.energy_rows_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadamardEuler.Paley12.tangent_skew' depends on axioms: [propext]
+'HadamardEuler.Paley12.tangent_in_kernel' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Paley12.slopes_match_table' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Paley12.slopes_separate' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Paley12.comparison_outside_energy_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six computed fields match: two matrices, 66 generators, both Jacobians and 144 slopes.
+Certificate SHA-256 354057488939fd8c1359c4ccfe7898e15753e02b181d3e0399338265508d7729

@@ -1,0 +1,15 @@
+name = "hadamardEulerLocal"
+version = "0.1.0"
+defaultTargets = ["Paley12", "Curve12", "TileIdentities", "Secant"]
+
+[[lean_lib]]
+name = "Paley12"
+
+[[lean_lib]]
+name = "Curve12"
+
+[[lean_lib]]
+name = "TileIdentities"
+
+[[lean_lib]]
+name = "Secant"

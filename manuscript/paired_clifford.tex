@@ -1,0 +1,266 @@
+\section{Paired rotations and Clifford families}\label{sec:paired-clifford}
+
+\subsection{A rational cycle of paired rotations}
+Let \(n=2m\), \(m\ge3\), and suppose that the rows and columns of a sign
+Hadamard \(H\) have respective partitions into pairs, with every resulting
+\(2\times2\) tile of rank one.  Permute the rows and columns so that pair
+\(p\) occupies positions \(p,r(p)\), \(0\le p<m\), on each axis.  Write
+\(H_*\) for the reordered matrix.  A tile has the unique representation
+\(h_{pq}(1,u_{pq})^{\mathsf T}(1,v_{pq})\) with three signs.
+The row and column permutations are part of the construction because
+they specify which tiles meet the two diagonals.
+
+\begin{theorem}\label{thm:paired-cycle}
+For every such \(H_*\), there is a rational-function curve \(X(t)\)
+through \(H_*\) of constant Gram scalar \(n\), with both diagonal square
+sums equal to \(n\).  The curve may be chosen so that every finite
+\(t\in\mathbb Q\setminus\{-1,0,1\}\) gives a proper matrix and no
+finite rational parameter gives a zero entry.  Consequently every
+positive flatness tolerance admits a nonvanishing proper integer
+specialization after clearing denominators.
+\end{theorem}
+
+\begin{proof}
+Use \(G(\beta)=\left(\begin{smallmatrix}\cos\beta&\sin\beta\\
+-\sin\beta&\cos\beta\end{smallmatrix}\right)\) on the ordered pairs.
+Let \(s_p=u_{pp}v_{pp}\) and take endpoint angles \(\alpha_p\), indexed
+cyclically.  On pair \(p\) let the left and right factors \(L,R\)
+have angles \(A_p=\alpha_p+\alpha_{p+1}\) and
+\(B_p=s_p(\alpha_{p+1}-\alpha_p)\).  The Gram identity for
+\(X=LH_*R^{\mathsf T}\) follows from orthogonality.  In tile \(p,q\) its
+four squared entries are the four sign choices in
+\[
+ (1\mathbin{\pm}\sin(2A_p))(1\mathbin{\pm}\sin(2B_q)).
+\]
+Indeed the first rotated row factor has square \(1+u_{pq}\sin(2A_p)\),
+and its partner has the opposite sign; the two column factors have the
+corresponding signs determined by \(v_{pq}\).  The main-diagonal pair
+from tile \(p,p\) sums to
+\[
+ 2+2s_p\sin(2A_p)\sin(2B_p)
+     =2+\cos(4\alpha_p)-\cos(4\alpha_{p+1}).
+\]
+The reverse diagonal has the opposite cosine difference.  Both sums
+telescope.
+
+Take \(\theta=2\arctan t\) and \(\alpha_p=d_p\theta\) with integral
+\(d_p\).  Write \(a_p=d_p+d_{p+1}\) and \(b_p=s_p(d_{p+1}-d_p)\).
+Choose the \(2m\) numbers \(|a_p|,|b_p|\) nonzero and pairwise distinct.
+For instance \(d_p=5^p\) works: the balanced base-five digits of each
+signed sum or difference determine both endpoints and both signs, and
+the \(m\) undirected edges of the cycle are distinct.  Since
+\(w=e^{i\theta}=(1+it)/(1-it)\), both rotations are rational over
+\(\mathbb Q(t)\).  A cell with signed frequencies \(x=\pm a_p,y=\pm b_q\)
+has square
+\begin{equation}\label{eq:paired-jet}
+ 1+4(x+y)t+16xy\,t^2+O(t^3).
+\end{equation}
+Sum and product determine \(\{x,y\}\), and the disjoint magnitudes assign
+its two elements to the row and column.  Thus the first two coefficients
+distinguish the cells.
+
+For the global assertion put \(z=w^2\).  Four times each square is
+\[
+ P_{x,y}(z)=\bigl[2-i(z^x-z^{-x})\bigr]
+             \bigl[2-i(z^y-z^{-y})\bigr]\in\mathbb Z[i][z,z^{-1}].
+\]
+Its highest exponent is \(|x|+|y|\) with coefficient \(\pm1\).
+In a difference of two such polynomials, unequal highest exponents give
+a unit leading coefficient, and opposite signs at a common highest
+exponent give \(\pm2\).  If these terms cancel and the two pairs of
+magnitudes differ, the equal sums force the four magnitudes to be
+distinct.  The largest individual magnitude then occurs once, with
+coefficient \(\pm2i\); each residual product exponent
+\(\bigl||x|-|y|\bigr|\) is smaller.  If the magnitudes agree and the top
+terms cancel, both frequency signs must be reversed.  All product terms
+then cancel, leaving leading coefficient \(\pm4i\).
+
+After clearing negative exponents, the denominator of any nonzero root
+\(z=P/Q\in\mathbb Q(i)\) in coprime Gaussian terms divides the leading
+coefficient.  Its only possible prime factor is \(1+i\).  Since
+\(|z|=1\), the norms of \(P,Q\) agree, and an even norm would force
+\(1+i\) to divide both.  Thus \(z\), and then \(w\), is a Gaussian unit.
+This argument applies also to a single \(P_{x,y}\).  At each Gaussian
+unit \(w\) every square is one.  For finite real \(t\), the attainable
+units are \(1,i,-i\), giving \(t=0,1,-1\).  Rational parameters tending
+to zero now give arbitrarily small \(F\); clearing the denominators and
+dividing by the common content preserve \(F\) and \(\Delta\).
+\end{proof}
+
+For example \(H_2\otimes B\) satisfies the pairing hypothesis whenever
+\(B\) is a Hadamard matrix of even order at least four.  Pair the two
+copies of each row of \(B\), and pair columns within each of the two
+column blocks; the ratio of the two row signs is constant in each block.
+The Paley examples used below admit compatible pairings at 12 and 20.
+Duet's archived exhaustive matching runs report no pairing at the
+Paley representatives of orders 24, 32, 44, 48, 60 and 68. The logs
+are included as historical computational evidence. The doubled Sylvester
+matrix at 32 satisfies the pairing hypothesis. Section~\ref{sec:genus}
+gives a different rational construction at 44, 60 and 68.
+
+\subsection{A quadratic ceiling for the cycle}
+The telescoping that solves both constraints also imposes a restriction
+on the smallest attainable gap.  In the following statement the angles
+need not be integer multiples of a common angle.
+
+\begin{proposition}\label{prop:paired-quadratic}
+For the cycle above with \(\max_p|\alpha_p|\le\pi/8\),
+\[
+                 \Delta(X)\le \frac{\pi^2}{2n}F(X)^2 .
+\]
+The same bound holds on reversing all column angles.
+\end{proposition}
+
+\begin{proof}
+Put \(r_0=\max_p|\alpha_p|\).  In the two diagonal tiles meeting an
+endpoint \(p\), one can choose two distinct cells with squares
+\[
+ \bigl(\sin(2\alpha_p)+\cos(2\alpha_{p-1})\bigr)^2,\qquad
+ \bigl(\sin(2\alpha_p)+\cos(2\alpha_{p+1})\bigr)^2 .
+\]
+This follows from
+\((1+\sin(u+v))(1+\sin(u-v))=(\sin u+\cos v)^2\) and the four
+independent sign choices.  Each cosine is in \([1-2r_0^2,1]\);
+the difference of squares has magnitude at most \(8r_0^2\).
+Averaging over the other sign in a tile gives
+\(F\ge\max_p\{|\sin(2A_p)|,|\sin(2B_p)|\}\).  On an edge incident to
+an endpoint of magnitude \(r_0\), the sum or the difference of its angles
+has magnitude at least \(r_0\).  All doubled angles have magnitude at most
+\(\pi/2\), so \(|\sin u|\ge2|u|/\pi\) gives \(F\ge4r_0/\pi\).
+Dividing the comparison by \(n\) proves the bound.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{r l r r r l l}
+\hline
+\(n\)&Endpoints&Order 1&Order 2&Order 3&\(F\sim\)&\(\Delta\sim\)\\
+\hline
+12&fixed frequencies&10,106&190&0&\(92h\)&\(8h^2/3\)\\
+20&fixed frequencies&79,526&274&0&\(544h\)&\(12h^2\)\\
+12&individual arcs&9,497&454&345&\(64h\)&\(4h^3/3\)\\
+20&individual arcs&75,917&2,114&1,769&\(112h\)&\(4h^3/5\)\\
+\hline
+\end{tabular}
+\caption{Contact orders of all unordered cell comparisons for four paired
+curves, where \(h=|t|\). Each comparison is counted in the first degree
+at which the two raw squares differ.}\label{tab:paired-orders}
+\end{table}
+
+The fixed choices in Table~\ref{tab:paired-orders} use vertices
+\((1,5,8,7,2,9)\) at order 12 and \(d_p=5+p(p+1)/2\) at order 20.
+The exact Paley pairings and all signed coefficients are listed in the
+order-12 and order-20 cyclic certificates in the supplement.  For the
+individual arcs \(\alpha_p=2\arctan((p+1)t)\) the column convention
+reverses all \(B_p\).  The four squares in each tile
+still have the product formula above.  For these arcs their numerators
+and positive denominators have degree at most 16, since the doubled
+endpoint angles use \((1+ikt)^4/(1+k^2t^2)^2\).
+A difference therefore has a numerator of degree at most 32.  The
+certificate compares the exact coefficients for all pairs.  The least
+nonzero cubic difference among the pairs agreeing to order two is 16
+at both orders.  This proves the two cubic asymptotics in the table.
+For the fixed order-12 curve, the least quadratic difference among the
+190 linear ties is 32, consistent with \eqref{eq:paired-jet}.
+The sharper rational exception list in Theorem~\ref{thm:paired-cycle}
+uses the single harmonic parameter.
+
+A separate order-12 quaternionic flex construction in the supplement
+passes through the \emph{original} skew labeling.  It varies the rational
+orthogonal conjugation in a pair of quadrics and lifts the third point
+on the tangent line of the projected cubic.  If the tangent line is written \(O_t+uT_t\), the cubic on this line has
+polynomial \(u^2(c_2(t)+u c_3(t))\).  At zero, \(c_2(0)=0\) and
+\(c_3(0)=-1\), so its third point tends to \(O_0\).  The quadratic
+part of the main defect at \(O_0\) is \(-8\); the projective lift is
+therefore regular there.  The proper rational specialization \(t=1/100\)
+certifies generic properness.  Its
+recorded gaps are consistent with cubic decay.  The exhaustive
+coefficient counts in Table~\ref{tab:paired-orders} pertain to the
+paired curves.
+
+\subsection{A Clifford family in dimensions divisible by eight}
+Let \(8\mid n\), let \(H\) be a sign Hadamard of order \(n\), and choose
+seven rational skew matrices \(K_j\) satisfying
+\(K_j^2=-I\) and \(K_jK_k+K_kK_j=0\) for \(j\ne k\).  One source is
+left multiplication by the seven imaginary units in the octonions,
+repeated on \(n/8\) copies and conjugated by a rational orthogonal
+matrix.  The multiplication matrices in the standard basis are signed
+permutations.  The identity \(L_z^2=-\|z\|^2 I\) for imaginary \(z\)
+follows from alternativity, and polarization gives the anticommutation
+relations.  Set
+\[
+ T(d)=\sum_{j=1}^{7}d_jK_j,\qquad X(a_0,d)=(a_0 I+T(d))H .
+\]
+Its Gram scalar is \(n(a_0^2+\|d\|^2)\).  After subtracting this scalar,
+the two diagonal square sums are homogeneous quadrics
+\(a_0\ell_D(d)+q_D(d)\) and \(a_0\ell_A(d)+q_A(d)\); neither contains
+\(a_0^2\).  This makes it possible to eliminate \(a_0\) explicitly.
+
+\begin{theorem}\label{thm:clifford-floor}
+Suppose a rational vector \(\tau\in\ker\ell_D\cap\ker\ell_A\) has
+\(a=q_D(\tau)\ne0\) and the \(n^2\) numbers
+\(H_{ij}(T(\tau)H)_{ij}\) are pairwise distinct.  Let \(b=q_A(\tau)\),
+\(W=\ker(b\ell_D-a\ell_A)\), \(g=aq_A-bq_D\), and
+\(B_g(x,y)=g(x+y)-g(x)-g(y)\).  Suppose there are rational \(v,w\in W\)
+such that
+\[
+ B_g(\tau,v)=0,\qquad
+ B_g(\tau,w)\,\ell_D(v)\,g(v)\ne0 .
+\]
+Then a rational curve of Euler matrices through \(H\) has distinct
+first-order square slopes.  It gives proper integer matrices with
+\(F\to0\) and \(\lim\Delta/F>0\) along rational parameters tending to zero.
+\end{theorem}
+
+\begin{proof}
+The point \(\tau\) belongs to \(W\) and satisfies \(g(\tau)=0\).  On the
+plane spanned by \(\tau,v,w\), put
+\[
+ V=v+uw,\qquad d(u)=B_g(\tau,V)V-g(V)\tau .
+\]
+Direct expansion gives \(g(d)=0\), and \(d\in W\).
+Thus \(aq_A(d)=bq_D(d)\) and \(a\ell_A(d)=b\ell_D(d)\).
+The two original quadrics consequently vanish at
+\[
+                 [a_0:\boldsymbol a]=[-q_D(d):\ell_D(d)d].
+\]
+For example, the first quadric is
+\(-q_D(d)\ell_D(d)^2+q_D(d)\ell_D(d)^2=0\); the second follows by
+the two proportionalities above.  At zero, \(d=-g(v)\tau\) gives
+\(q_D(d)=g(v)^2a\ne0\).  The affine chart \(a_0=1\) therefore yields a
+rational curve through \(H\).  Moreover
+\(\ell_D(d(u))=uB_g(\tau,w)\ell_D(v)+O(u^2)\).  Its affine coordinate
+\(\boldsymbol a/a_0\) has derivative
+\(B_g(\tau,w)\ell_D(v)\tau/(g(v)a)\), a nonzero multiple of \(\tau\).
+The Gram scalar in this chart is \(n(1+\|\boldsymbol a/a_0\|^2)\),
+so its linear term vanishes.  The pairwise-distinct tangent values give
+a positive limiting \(\Delta/F\) by the same finite-gap calculation
+as in Theorem~\ref{thm:real-skew}.  Clearing denominators completes
+the construction.
+\end{proof}
+
+The three certified inputs are two column-permuted Sylvester matrices
+(orders 8 and 16) and the naturally labeled skew Paley matrix of order 24.
+The supplement reconstructs their seven generators, separating direction
+and conic plane.  In each case the two linear forms are independent,
+so their common kernel has dimension five, and the nonvanishing
+requirements of Theorem~\ref{thm:clifford-floor} are verified over
+\(\mathbb Q\).  If \(L\) is the largest absolute tangent value and \(g_0\)
+is their minimum spacing, the limiting achieved-window efficiency is
+\((n^2-1)g_0/(2L)\); the ratio \(\Delta/F\) tends to \(g_0/(nL)\).
+Along a rationally parametrized branch one may choose rational parameters
+in every open interval near zero, including the intervals used in the
+proof of Theorem~\ref{thm:prescribed}. Thus every constant below the
+achieved-window efficiency is attained as a floor in every sufficiently
+small prescribed window. The limiting values are
+\[
+\begin{array}{c|c|c}
+ n & \displaystyle\lim\Delta/F & \displaystyle\lim\Delta/U_n(F)\\ \hline
+ 8 & 1/5188 & 63/1297\\
+ 16 & 857/289257912 & 72845/12052413\\
+ 24 & 181371089/10762123593333500 & 12514605141/107621235933335
+\end{array}
+\]
+Here \(U_n(F)=2F/[n(n^2-1)]\).  Divisibility by eight supplies the seven
+generators.  The separating direction and the conic conditions remain
+hypotheses for another choice of \(H\) and rational conjugation.

@@ -1,0 +1,139 @@
+{
+  "ordinary_constant_diagonal_144": {
+    "diagonal_all_one": true,
+    "global_rank": 1,
+    "main_gradient_zero": true,
+    "order": 144,
+    "symmetric": true
+  },
+  "ordinary_constant_diagonal_16": {
+    "deleted_pair_ranks": {
+      "0": 120
+    },
+    "first_deficient_pair": [
+      0,
+      1
+    ],
+    "global_rank": 0,
+    "order": 16,
+    "skew": false
+  },
+  "ordinary_row_signed_paley_8": {
+    "cell_pairs": 2016,
+    "comparisons_in_constraint_span": 0,
+    "deleted_pair_ranks": {
+      "2": 28
+    },
+    "first_contained": null,
+    "first_deficient_pair": null,
+    "global_rank": 2,
+    "order": 8,
+    "skew": false,
+    "zero_comparisons": 0
+  },
+  "ordinary_rows_0_1_swapped_16": {
+    "cell_pairs": 32640,
+    "comparisons_in_constraint_span": 0,
+    "deleted_pair_ranks": {
+      "0": 1,
+      "2": 119
+    },
+    "first_contained": null,
+    "first_deficient_pair": [
+      0,
+      1
+    ],
+    "global_rank": 2,
+    "order": 16,
+    "skew": false,
+    "zero_comparisons": 0
+  },
+  "ordinary_sylvester_16": {
+    "deleted_pair_ranks": {
+      "1": 120
+    },
+    "first_deficient_pair": [
+      0,
+      1
+    ],
+    "global_rank": 1,
+    "order": 16,
+    "skew": false
+  },
+  "ordinary_sylvester_8": {
+    "cell_pairs": 2016,
+    "comparisons_in_constraint_span": 0,
+    "deleted_pair_ranks": {
+      "1": 28
+    },
+    "first_contained": null,
+    "first_deficient_pair": [
+      0,
+      1
+    ],
+    "global_rank": 1,
+    "order": 8,
+    "skew": false,
+    "zero_comparisons": 0
+  },
+  "skew_paley_12": {
+    "cell_pairs": 10296,
+    "comparisons_in_constraint_span": 0,
+    "deleted_pair_ranks": {
+      "2": 66
+    },
+    "first_contained": null,
+    "first_deficient_pair": null,
+    "global_rank": 2,
+    "order": 12,
+    "skew": true,
+    "zero_comparisons": 0
+  },
+  "skew_paley_20": {
+    "deleted_pair_ranks": {
+      "2": 190
+    },
+    "first_deficient_pair": null,
+    "global_rank": 2,
+    "order": 20,
+    "skew": true
+  },
+  "skew_paley_4": {
+    "cell_pairs": 120,
+    "comparisons_in_constraint_span": 4,
+    "deleted_pair_ranks": {
+      "1": 6
+    },
+    "first_contained": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "first_deficient_pair": [
+      0,
+      1
+    ],
+    "global_rank": 2,
+    "order": 4,
+    "skew": true,
+    "zero_comparisons": 0
+  },
+  "skew_paley_8": {
+    "cell_pairs": 2016,
+    "comparisons_in_constraint_span": 0,
+    "deleted_pair_ranks": {
+      "2": 28
+    },
+    "first_contained": null,
+    "first_deficient_pair": null,
+    "global_rank": 2,
+    "order": 8,
+    "skew": true,
+    "zero_comparisons": 0
+  }
+}

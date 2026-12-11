@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript below and identify version 1.0.0 when using its proofs, certificates, or verification programs."
+type: software
+title: "Hadamard–Euler Near-Flatness: Rational Constructions, Elliptic Curves and Quantitative Properness"
+version: "1.0.0"
+authors:
+  - family-names: Mehat
+    given-names: Sanjit Singh
+    affiliation: Independent Researcher
+preferred-citation:
+  type: report
+  year: 2026
+  title: "Hadamard–Euler Near-Flatness: Rational Constructions, Elliptic Curves and Quantitative Properness"
+  version: "1.0.0"
+  authors:
+    - family-names: Mehat
+      given-names: Sanjit Singh
+      affiliation: Independent Researcher

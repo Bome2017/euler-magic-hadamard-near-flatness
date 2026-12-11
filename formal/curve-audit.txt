@@ -1,0 +1,17 @@
+Lean (version 4.32.2, x86_64-apple-darwin24.6.0, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Build completed successfully (4 jobs).
+replaying Curve12
+'HadamardEuler.Curve12.orders_are_permutations' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Curve12.flat_gram' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Curve12.all_tiles_rank_one' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Curve12.tile_sign_factorization' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Curve12.frequency_values' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Curve12.diagonal_edge_orientation' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Curve12.jets_match' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Curve12.jets_separate' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Curve12.jets_in_order' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Curve12.tied_pair_statistics' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Curve12.linear_pair_statistics' depends on axioms: [propext, Quot.sound]
+'HadamardEuler.Curve12.linear_profile' depends on axioms: [propext, Quot.sound]
+All 14 finite data fields match the paired-rotation certificate.
+Certificate SHA-256 800ff20ab75d7a11c199a3e5f58d941c5e2175a648287172506ae8168b5c01c5

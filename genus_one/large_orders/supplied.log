@@ -1,0 +1,7 @@
+n=44, p=10000019: exact Hadamard; invertible Cayley chart; squarefree quartic; qD(O)=4850439; 1936/1936 distinct slopes; all first 12 multiples of tau nonidentity
+  O=(1, 2932615, 9709106); tau=(1, 4587964, 6464933); det pencil coefficients (ascending)=[3676371, 9686480, 5296075, 8689159, 3341976]
+n=60, p=10000103: exact Hadamard; invertible Cayley chart; squarefree quartic; qD(O)=9039410; 3600/3600 distinct slopes; all first 12 multiples of tau nonidentity
+  O=(1, 8523544, 3196481); tau=(1, 1451305, 6237651); det pencil coefficients (ascending)=[856903, 4370019, 207289, 7285743, 9975782]
+n=68, p=10000141: exact Hadamard; invertible Cayley chart; squarefree quartic; qD(O)=8560762; 4624/4624 distinct slopes; all first 12 multiples of tau nonidentity
+  O=(1, 4914675, 3776318); tau=(1, 6248307, 6321449); det pencil coefficients (ascending)=[7881758, 43739, 7485888, 1069685, 3462175]
+PASS: all three compact modular certificates

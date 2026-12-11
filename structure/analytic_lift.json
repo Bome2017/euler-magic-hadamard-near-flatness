@@ -1,0 +1,32 @@
+{
+  "original_quadratic_defects": [
+    288008,
+    -243080
+  ],
+  "correcting_generators": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "correcting_t_squared_coefficients": [
+    "2808",
+    "33193"
+  ],
+  "new_defect_coefficients_through_degree_two": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ]
+}

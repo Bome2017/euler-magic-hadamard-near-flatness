@@ -1,0 +1,105 @@
+\section{Real deformations at a skew Hadamard matrix}\label{sec:differential}
+
+Write \(r(i)=n-1-i\), with indices starting at zero.  In this section we
+work on the real orthogonal orbit \(X=UH\), \(U\in O(n)\), of a sign
+Hadamard matrix \(H\).  The Gram scalar on this orbit is \(n\).  Set
+\[
+ D(X)=\sum_i X_{ii}^2-n,\qquad A(X)=\sum_i X_{i,r(i)}^2-n.
+\]
+Both defects vanish at \(H\).  A first-order deformation preserving these
+two equations is useful only if its tangent distinguishes the entries
+whose squares coincide at \(H\).
+
+\begin{theorem}\label{thm:real-skew}
+Let \(H+H^{\mathsf T}=2I\) and \(HH^{\mathsf T}=nI\), where \(H\) is a
+sign matrix of order \(n\ge8\).  There is a real analytic curve \(X(t)\)
+through this labeled \(H\), of Gram scalar \(n\), on which both diagonal
+defects vanish.  All \(n^2\) squared entries have distinct derivatives at
+zero.  In particular \(X(t)\) is proper with no zero entries for all
+sufficiently small \(0<|t|\), and
+\(\lim_{t\to0}\Delta(X(t))/F(X(t))>0\).
+Its initial velocity can be chosen rational.
+\end{theorem}
+
+\begin{proof}
+On a skew direction \(K\), use the left Cayley chart
+\(X=(I+K)(I-K)^{-1}H\).  The velocity of \(X(tK)\) is \(2KH\).
+Write \(e_{ij}(K)=H_{ij}(KH)_{ij}\) and
+\(f_\pi=\sum_i e_{i,\pi(i)}\).  The entry-square, main-diagonal and
+reverse-diagonal derivatives in this chart are respectively
+\(4e_{ij},4f_{\mathrm{id}},4f_r\).  If \(L_\pi\) equals \(H_{i,\pi(i)}\)
+at \((i,\pi(i))\) and is zero elsewhere, the coefficient matrix for
+\(f_\pi\) is
+\[
+ G_\pi=L_\pi H^{\mathsf T}-HL_\pi^{\mathsf T}.
+\]
+Its upper-triangular entry \(pq\) gives the coefficient of \(K_{pq}\)
+for \(p<q\).
+
+We first prove that the two diagonal forms remain independent on rotations
+avoiding any two specified rows.  Put \(S=H-I\) and \(B=L_r\).
+Both are skew.  In the decomposition into reversal pairs \(P=\{p,r(p)\}\),
+\(B\) has only the diagonal blocks \(B_P=S_{PP}\).  Consequently
+\[
+ G_{\mathrm{id}}=-2S,\qquad G_r=2B+SB-BS .
+\]
+On an intact pair the two forms have opposite nonzero coefficients.
+If they were dependent after the deletion, we would therefore have
+\(G_r=-G_{\mathrm{id}}\) on all surviving coordinates.  Deleting two
+rows leaves at least \(n/2-2\ge2\) intact pairs.  For two of them,
+\(P,Q\), set \(W=S_{PQ}\).  The off-diagonal block of the claimed equality
+would give
+\[
+ W B_Q - B_P W = 2 W .
+\]
+The Frobenius inner product with \(W\) on the left is zero, since
+\(W^{\mathsf T}W\) and \(WW^{\mathsf T}\) are symmetric and \(B_P,B_Q\)
+are skew.  On the right the inner product is \(2\|W\|_F^2=8\).
+
+Consider now two distinct cells \((i,j),(p,q)\).  Their comparison
+\(e_{ij}-e_{pq}\) vanishes on rotations avoiding the two indicated rows.
+If the rows coincide, one may delete any additional row.  Membership in
+the span of \(f_{\mathrm{id}},f_r\) would thus force the comparison itself
+to be zero.  For \(i\ne p\), rotating row \(i\) against a row outside
+\(\{i,p\}\) gives a nonzero coefficient in the first cell alone.  For
+\(i=p\), orthogonality of columns \(j,q\) gives a row \(k\ne i\) with
+\(H_{kj}H_{kq}=-H_{ij}H_{iq}\); the coefficient on the \(i,k\) rotation
+then has absolute value two.  Thus every comparison is nonzero on the
+common kernel of the diagonal forms.
+
+The kernel is defined over \(\mathbb Q\).  Removing finitely many proper
+linear hyperplanes leaves a rational point \(K\) on it.  The analytic
+implicit function theorem, applied to the two defects in the Cayley chart,
+gives a codimension-two real analytic level set and an arc in it with
+initial velocity \(2KH\).  Write \(s_{ij}=4e_{ij}(K)\),
+\(L=\max |s_{ij}|\), and \(g=\min_{(i,j)\ne(p,q)}|s_{ij}-s_{pq}|>0\).
+The finitely many cell expansions give
+\[
+ F(X(t))=L|t|+O(t^2),\qquad
+ \Delta(X(t))=\frac{g}{n}|t|+O(t^2).
+\]
+Continuity from the sign matrix gives nonvanishing.  The limiting ratio
+is \(g/(nL)\).
+\end{proof}
+
+For the skew Paley matrix of order 12, label infinity by 0 and the
+residues modulo 11 by \(1,\ldots,11\).  Its row 0 and its diagonal are
+positive, column 0 is negative off the diagonal, and the other entries
+are \(\chi(j-i)\) for the quadratic character \(\chi\).
+On the first two row rotations \(E_{01},E_{02}\), with positive
+upper-triangular entry, the full defect Jacobian is
+\(\left(\begin{smallmatrix}-8&-8\\-8&8\end{smallmatrix}\right)\).
+The determinant \(-128\) gives a 64-dimensional kernel among 66 generators.
+The integer tangent in the supplement gives 144 distinct slopes ranging
+from \(-1380\) to \(1444\), with least gap 4.  Hence this particular
+real arc has \(\Delta/F\to1/4332\).  Lean checks rational independence
+of the two rows and separation on this common tangent.  The rationality
+of its initial velocity alone gives no rationality assertion for the
+analytic arc.
+
+The same level-set argument applies to an ordinary labeled Hadamard
+matrix whenever the two diagonal forms are independent and each comparison
+survives on their common kernel.  The deletion test in the proof gives
+a sufficient condition for this.  The unpermuted Sylvester matrices of
+orders 8 and 16 have proportional diagonal gradients; the supplement
+records column permutations for which the deletion test succeeds.

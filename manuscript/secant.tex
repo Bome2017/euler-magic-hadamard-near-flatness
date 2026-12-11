@@ -1,0 +1,141 @@
+\section{Matched-block rational secants}\label{sec:secant}
+
+A second orthogonal copy of a paired matrix supplies the missing velocity
+in the basic cycle. Mixing the two copies introduces one scalar parameter;
+the main-diagonal equation determines it rationally, and the reverse
+equation follows from a tile identity.
+
+\begin{theorem}\label{thm:secant}
+Let \(n=2m\) with \(m\ge4\) even. In the paired ordering of
+Theorem~\ref{thm:paired-cycle}, suppose the \(m\) row blocks admit a perfect
+matching, and the column blocks have been ordered so that on each edge
+\((p,q)\) the right signs satisfy \(v_{pj}=-v_{qj}\) for \(j=p,q\).
+Choose \(O_e\in\{I,J,-I,-J\}\) for each edge, where
+\(J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\).
+Form a block matrix \(K_0\) with blocks \(O_e,-O_e^{\mathsf T}\) in
+positions \(pq,qp\), and zeros elsewhere. Assume
+\[
+ B_0=\sum_i(K_0H_*)_{ii}(H_*)_{ii}\ne0 .
+\]
+There is a rational matrix curve through the sign Hadamard \(K_0H_*\)
+such that the Gram and both Euler diagonal identities hold, and the
+\(n^2\) values \(E_a\) have distinct first derivatives. Every sufficiently
+small prescribed window contains proper, nonvanishing primitive integer
+examples on this curve with \(\Delta\) bounded below by a positive
+constant times the window parameter.
+\end{theorem}
+
+\begin{proof}
+In the cycle in Section~\ref{sec:paired-clifford}, take
+\(\phi_j=2\arctan(d_jt)\) for rational \(d_j\), row angle
+\(\phi_j+\phi_{j+1}\) and column angle
+\(u_{jj}v_{jj}(\phi_{j+1}-\phi_j)\). Call the resulting rational matrix
+\(Z\). It has Gram scalar \(n\) and both diagonal energies \(n\).
+Replace \(O_e\) in \(K_0\) by \(G(2\arctan(h_e t))O_e\), with its negative
+transpose in the opposite block, to obtain \(K\). Then \(K\) is
+orthogonal and skew, and \(X=KZ\) satisfies
+\[
+ XX^{\mathsf T}=nI,\qquad XZ^{\mathsf T}+ZX^{\mathsf T}=0.
+\]
+Write \(M(P),T(P)\) for the main and reverse square sums of \(P\).
+Together these two diagonals visit each entry of each diagonal tile
+once. Every diagonal tile of \(X\) is an orthogonal rotation of a tile
+of squared Frobenius norm four. Thus \(M(X)+T(X)=2n\). In diagonal tile
+\(pp\) of \(X\) the right vector comes from \(qp\) of \(Z\). It has the
+same right rotation as \(pp\) of \(Z\) but has opposite right sign.
+The two right vectors are orthogonal. The same calculation in \(qq\)
+implies the sum of the main and reverse mixed products is zero.
+On the chart \(B=\sum_i X_{ii}Z_{ii}\ne0\), put
+\[
+ \lambda=-\frac{M(X)-n}{2B},\qquad Y=X+\lambda Z .
+\]
+Its Gram scalar is \(\gamma=n(1+\lambda^2)\). The main defect is
+\(M(X)-n+2\lambda B=0\); summing both diagonal energies gives
+\(2\gamma\), hence the reverse defect also vanishes. The initial mixed
+product is \(B_0\). In each diagonal tile the main energy differs from
+two by a signed product of two sines that vanish at zero. A signed
+quarter turn only permutes or negates the coordinate factors. Consequently
+\(M(X)-n=O(t^2)\), \(\lambda=O(t^2)\), and \(E_a=Y_a^2/(1+\lambda^2)\)
+and \(X_a^2\) have the same first derivative.
+
+Write \(a_j=d_j+d_{j+1}\), \(b_j=u_{jj}v_{jj}(d_{j+1}-d_j)\). On an
+edge oriented \(pq\), put \(A_p=a_q+h_e\), \(A_q=a_p-h_e\).
+Differentiating the two rotated factors in tile \(ij\) gives the four
+slopes \(4(\pm A_i\pm b_j)\). To separate them, take \(d_j=M+5^j\)
+with \(M>5^{m-1}\). The \(|b_j|\) are distinct and nonzero, and
+\(a_p+a_q>2\max|b_j|\). Signed sums in different matched edges have
+different linear parts as functions of the independent \(h_e\).
+In one row block identical row signs can collide only for identical
+column terms. For opposite blocks on a matched edge, cancellation of
+the \(h_e\) terms requires opposite row signs and would equate \(a_p+a_q\)
+with a signed sum of two column rates. All remaining possible collisions
+lie in finitely many proper affine hyperplanes, which cannot cover the
+integer lattice. Choose the \(h_e\) outside them.
+
+For the resulting \(s_a=E'_a(0)\) write \(L=\max|s_a|\),
+\(g=\min_{a\ne b}|s_a-s_b|\). Uniformly over the finite set of cells
+and comparisons, \(F=L|t|+O(t^2)\) and
+\(\Delta=(g/n)|t|+O(t^2)\). For every sufficiently small \(\varepsilon>0\)
+the interval \(\varepsilon/(2L)<t<3\varepsilon/(4L)\) contains rationals,
+on which \(F<\varepsilon\) and, for instance,
+\(\Delta>g\varepsilon/(4nL)\). The chart is regular near zero and the
+entries tend to signs. Clearing denominators and dividing by the common
+content gives the assertion.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+ \(n\)&\(B_0\)&\(L\)&\(g\)&certified radius \(r\)&
+ \(\lim\Delta/F\)&\(\lim (N-1)\Delta/W\)&
+ \(\lim\Delta/U_n((L+1)|t|)\)\\
+\midrule
+12&8&532&4&\(10^{-9}\)&\(1/1596\)&\(143/266\)&\(22/41\)\\
+20&6&1600&4&\(10^{-10}\)&\(1/8000\)&\(399/800\)&\(798/1601\)\\
+\bottomrule
+\end{tabular}
+\caption{Matched secants at two signed reorderings of Paley matrices. The
+three limits use different denominators.}
+\label{tab:secant}
+\end{table}
+
+The small certificate uses vertices \((4,5,7,10,14,19)\) and matched
+edges \((0,1),(2,4),(3,5)\) with rates \(20,64,95\).
+At order 20 the vertices are \(d_j=5+j(j+1)/2\) for \(0\le j<10\). Its
+edges \((0,1), (2,3), (4,5), (6,9), (7,8)\) have rates \(21,84,125,204,264\).
+The ordered row and column pairs and the quarter turns are included
+in the supplement. The 144 and 400 computed slopes are all distinct
+within their respective models. Their distribution is symmetric under
+negation, explaining the realized-span limits in Table~\ref{tab:secant}.
+
+For completeness, the explicit radius check uses \(d=\max|d_j|\),
+\(h=\max|h_e|\), \(V=2(4d+h)\), and \(T=4(4d^3+h^3)r\). On \(|t|\le r\)
+the angle \(2\arctan(kt)\) has first and second derivatives bounded by
+\(2|k|\) and \(4|k|^3r\). Each cell is a signed product of two factors
+\(\cos\theta\pm\sin\theta\), involving at most four endpoint angle
+terms and one matching term in total. Bounding the factors and their
+first two angle derivatives by two gives magnitude bounds \(4\),
+\(S_1=4V\) and \(S_2=4(V^2+T)\) for each cell of \(X,Z\) and its first
+two derivatives. Set
+\[
+ C=S_1^2+4S_2,\quad b=|B_0|-8nS_1r,\quad U=\frac{nC}{2b},\quad
+ K=C+32U+32U^2r^2 .
+\]
+The square remainder for \(X_a^2\) is at most \(Ct^2\). Therefore
+\(|B|\ge b\), \(|\lambda|\le Ut^2\), and expanding \(E_a\) bounds its
+remainder by \(Kt^2\). The certificates check \(b>0\), \(2Kr\le1\) and
+\((L+1)r<1\). In particular \(\Delta\ge3|t|/n\). For
+\(0<\varepsilon<\min(1,(L+1)r)\), take the reciprocal of
+\(\lceil(L+1)/\varepsilon\rceil\) as parameter. It satisfies
+\[
+ F<\varepsilon,\qquad
+ \frac{\Delta}{U_n(\varepsilon)}
+ \ge\frac{3(N-1)}{2(L+1+\varepsilon)} .
+\]
+The witness in each archived JSON at \(t=10^{-7}\) lies outside the
+conservative radius and is checked separately by exact substitution.
+An independent identity check clears the quadratic base equations to
+polynomials of degree at most \(10m\) and evaluates at \(10m+1\) distinct
+integers. The degree bound is what makes those evaluations a proof of
+the rational identities.

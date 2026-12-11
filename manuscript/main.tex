@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+% Suppress run-specific PDF identifiers so the pinned TeX engine can reproduce the PDF.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array,tabularx}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks,unicode,pdfauthor={Sanjit Singh Mehat},pdftitle={Hadamard–Euler Near-Flatness: Rational Constructions, Elliptic Curves and Quantitative Properness}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title{Hadamard--Euler Near-Flatness:\\ Rational Constructions, Elliptic Curves\\ and Quantitative Properness}
+\author{Sanjit Singh Mehat\\\small Independent Researcher}
+\date{11 December 2026\\\small Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+How closely can a proper integer Euler magic matrix approach a Hadamard
+matrix after rescaling, and how large can its least square gap be inside
+a prescribed flatness window? We give three rational constructions with
+a positive linear gap: a matched-block secant at orders 12 and 20,
+a Clifford conic at orders 8, 16 and 24, and a positive-rank genus-one
+construction through the labeled Paley matrices at orders 12, 20, 44,
+60 and 68. At these five Paley points, every sufficiently small real
+window of width parameter \(\varepsilon\) admits infinitely many
+projectively distinct primitive integer examples with normalized minimum
+gap exceeding \(10^{-9}\varepsilon\). The proof uses density on the
+real identity component and exact first derivatives. Good reduction
+and finite group-law certificates establish the required infinite orders.
+We also prove a real deformation theorem for skew Hadamard matrices
+and explain why a simpler rational paired rotation gives properness
+but loses first-order separation. The rational conclusions depend on
+explicit algebraic hypotheses or certified models.
+\end{abstract}
+
+\section{The flat point and the packing question}\label{sec:intro}
+
+An order-\(n\) Euler magic matrix here is a real matrix \(X\) with
+\(XX^{\mathsf T}=\gamma I\), \(\gamma>0\), for which the main and reverse
+diagonal sums of squares also equal \(\gamma\). The Gram equation forces
+every row and column square sum to equal \(\gamma\). We call the matrix
+proper when all \(n^2\) entry squares are distinct and state entrywise
+nonvanishing separately. Multiplying \(X\) by a nonzero scalar preserves
+all these properties. A rational representative therefore yields a
+primitive integer representative, unique up to overall sign, by clearing
+denominators and dividing by the entry gcd.
+
+For cells \(a\), write \(e_a=X_a^2/\gamma\), \(E_a=ne_a\) and \(N=n^2\).
+We measure flatness and spacing by
+\[
+ F(X)=\max_a|E_a-1|,\qquad
+ \Delta(X)=\min_{a\ne b}|e_a-e_b|,\qquad W(X)=\max_a e_a-\min_a e_a .
+\]
+If \(F(X)<\varepsilon\), all \(N\) values belong to an open interval
+of length \(2\varepsilon/n\). Sorting them gives
+\[
+ \Delta(X)\le\frac{W(X)}{N-1}<U_n(\varepsilon),
+ \qquad U_n(\varepsilon)=\frac{2\varepsilon}{n(N-1)} .
+\]
+The three denominators \(\varepsilon\), \(U_n(\varepsilon)\), and
+\(W(X)/(N-1)\) address different questions. In particular a favorable gap
+relative to the span occupied by a witness can give a poor efficiency in a
+prescribed window if the witness uses only a small part of that window.
+
+At a sign Hadamard matrix \(H\), \(HH^{\mathsf T}=nI\) and \(F(H)=0\).
+We take \(H\) integral throughout. Convergence of integer examples to \(H\)
+means convergence of representatives rescaled by \(\sqrt{n/\gamma}\),
+with the appropriate choice of sign. Conversely, if at a fixed order a
+sequence of Euler matrices has \(F\to0\), a subsequence of these rescaled
+representatives converges by compactness, and its limit is a sign
+Hadamard matrix by the Gram identity. The difficult implication would
+start from an arbitrary Hadamard matrix and produce rational solutions
+with the two specified diagonals. Row and column permutations of a
+Hadamard matrix can change this local problem.
+
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\linewidth}{@{}p{.17\linewidth}p{.37\linewidth}X@{}}
+\toprule
+Construction & Flat point or hypothesis & Arithmetic and spacing conclusion\\
+\midrule
+Differential & Any labeled skew Hadamard, \(n\ge8\) & Real analytic arc with rational tangent and positive limiting \(\Delta/F\).\\
+Paired cycle & Compatible rank-one tiles after ordering both axes into reversal pairs & Rational curve, proper away from a finite rational exceptional set. The basic cycle has \(\Delta=O(F^2)\).\\
+Clifford conic & Seven rational Clifford generators and a transverse conic chart & Rational curves with linear gaps at specified representatives of orders 8, 16 and 24.\\
+Matched secant & Compatible paired tiles, matched blocks and a nonzero diagonal cross term & Rational curves with explicit window bounds at signed, reordered Paley points of orders 12 and 20.\\
+Genus one & Smooth quaternionic intersection, a point of infinite order and a separating flat tangent & Prescribed-window linear floor at the original Paley points of orders 12, 20, 44, 60 and 68.\\
+\bottomrule
+\end{tabularx}
+\caption{The constructions use different flat representatives and different parameter spaces.}
+\end{table}
+
+A rational parameter on an interval can be chosen in any open subinterval.
+For a positive-rank elliptic curve the corresponding fact is density of
+a rational subgroup on the real identity component. Section~\ref{sec:genus}
+uses this to fill prescribed windows even when successive computed
+multiples of a particular rational point are very far apart in height.
+
+\paragraph{Related work.}
+Paley's finite-field construction supplies the skew Hadamard matrices used
+here \cite{Paley}. Jaming and Matolcsi study the entrywise flatness of
+real orthogonal matrices \cite{JamingMatolcsi}. Alexeev, Jasper and Mixon
+study the condition numbers of sign matrices as the dimension grows
+\cite{Alexeev}. Pirsic uses octonionic multiplication to construct
+orthogonal matrices of order eight \cite{Pirsic}. M\"uller uses octonions
+to produce a proper Euler magic matrix of that order \cite{Muller}. In
+our Clifford construction we seek curves through a flat matrix and
+estimate the minimum squared-entry gap along them.
+
+Earlier quantitative constructions of the author concern dyadic orders.
+Paper~III treats orders \(4^k\), \(k\ge2\), and balances the sums of squares
+on a partition into transversals containing both diagonals
+\cite{MehatIII}. Paper~IV gives prescribed-window spacing bounds for
+all orders \(2^k\), \(k\ge3\) \cite{MehatIV}. The square-Gram
+consolidation establishes proper existence in every order \(n\ge4\) by
+giving integer-polynomial families proper at every real parameter
+\cite{MehatSquareGram}. Here the matched-block and elliptic constructions
+give quantitative control near specified Hadamard matrices in non-dyadic
+dimensions, including orders 12 and 20. The labeling of the flat point
+and the size of the gap inside a prescribed window are part of the
+conclusion.
+
+\input{differential}
+\input{paired_clifford}
+\input{secant}
+\input{elliptic}
+
+\section{Evidence, scope and remaining questions}
+
+The supplement contains the complete order-12 Jacobian and kernel basis,
+the 10,296 cell comparisons, the paired orderings, all matched-secant
+slopes and primitive examples, the three Clifford models and the five
+genus-one models. An exact replay uses the recorded inputs. At the
+three largest orders it verifies the rational tangent values and the
+curve maps, and checks twelve small multiples on the reduced cubic.
+Ordering the slopes and computing their minimum spacing are calculations
+over \(\mathbb Q\). Reduction modulo a prime can establish distinctness
+but cannot determine that ordering.
+
+The Lean component covers 45 named declarations across four audits.
+They concern the order-12 Hadamard differential certificate, finite
+tile and jet data, rational unit-circle tile identities, and secant
+algebra. The general skew argument, real implicit-function step, rational
+exception argument, elliptic density theorem and applications of Mazur's
+theorem use written proofs. Exact Python checks supply the model-specific
+algebraic inputs. A successful finite check concerns its specified
+matrix, cubic or tangent. The prescribed-window conclusions also use the
+analytic and arithmetic arguments in this paper.
+
+For the two secants we have a rational parameter-selection rule and explicit
+radii. The five elliptic models pass through the specified Paley representatives.
+Their density argument leaves open an effective small-height selection
+rule. At the three largest orders we do not give a small-height primitive
+integer matrix in a chosen numerical window. It remains open here whether
+an arbitrary Hadamard representative admits rational near-flat Euler
+matrices, which other representatives admit a positive linear floor, and how
+large that floor can be at a specified height.
+
+\paragraph{Contributions and use of AI.}
+The author used
+ChatGPT, Claude Duet and Codex in the mathematical development and its verification.
+ChatGPT contributed mathematical
+derivations, independent paired-cycle and secant checks, and the
+standalone modular reconstruction of the three larger elliptic models.
+Claude Duet developed the quaternionic, elliptic and Clifford constructions
+and supplied models, lifts, finite certificates and cross-checks. Codex
+developed the matched secants and their bounds, verified differential and
+algebraic certificates, contributed selected Lean formalizations, and
+reconciled the archives and the prescribed-window proof.
+The supplement identifies the supplied inputs and the independent replay
+paths.
+
+{\small\noindent\copyright\ 2026 Sanjit Singh Mehat. This manuscript is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{Alexeev} B. Alexeev, J. Jasper and D. G. Mixon,
+Asymptotically optimal approximate Hadamard matrices,
+\emph{Bulletin of the London Mathematical Society} \textbf{58} (2026), e70525.
+\href{https://doi.org/10.1112/blms.70525}{doi:10.1112/blms.70525}.
+\bibitem{JamingMatolcsi} Ph. Jaming and M. Matolcsi,
+On the existence of flat orthogonal matrices,
+\emph{Acta Mathematica Hungarica} \textbf{147} (2015), 179--188.
+\href{https://doi.org/10.1007/s10474-015-0517-6}{doi:10.1007/s10474-015-0517-6}.
+\bibitem{Mazur1977} B. Mazur, Modular curves and the Eisenstein ideal,
+\emph{Publ. Math. IH\'ES} \textbf{47} (1977), 33--186.
+\href{https://doi.org/10.1007/BF02684339}{doi:10.1007/BF02684339}.
+\bibitem{MehatIII} S. S. Mehat,
+\emph{Quantitative properness and balanced transversal partitions of rational orthogonal matrices},
+Paper III (2026).
+\href{https://github.com/Bome2017/euler-magic-balanced-transversals/releases/tag/v1.0.1}{Archival release v1.0.1}.
+\bibitem{MehatIV} S. S. Mehat,
+\emph{Quantitatively proper orthogonal matrices in dyadic orders},
+Paper IV (2026).
+\href{https://github.com/Bome2017/euler-magic-dyadic-orders/releases/tag/v1.0.0}{Archival release v1.0.0}.
+\bibitem{MehatSquareGram} S. S. Mehat,
+\emph{Polynomial families of proper Euler magic matrices with square Gram scalar in every order \(n\ge4\)}
+(2026).
+\href{https://github.com/Bome2017/euler-magic-square-gram-families/releases/tag/v1.0.1}{Archival release v1.0.1}.
+\bibitem{Muller} P. M\"uller, On Euler's magic matrices of sizes 3 and 8,
+\emph{Acta Arith.} \textbf{222} (2026), 71--82.
+\href{https://doi.org/10.4064/aa250422-2-8}{doi:10.4064/aa250422-2-8}.
+\bibitem{Paley} R. E. A. C. Paley, On orthogonal matrices,
+\emph{J. Math. Phys.} \textbf{12} (1933), 311--320.
+\href{https://doi.org/10.1002/sapm1933121311}{doi:10.1002/sapm1933121311}.
+\bibitem{Pirsic} \'{I}sabel Pirsic, A parametrization of \(8\times8\) magic squares
+of squares through octonionic multiplication,
+\href{https://arxiv.org/abs/1908.00838}{arXiv:1908.00838} (2019).
+\bibitem{SilvermanArithmetic} J. H. Silverman, \emph{The Arithmetic of
+Elliptic Curves}, 2nd ed., GTM 106, Springer, 2009.
+\href{https://doi.org/10.1007/978-0-387-09494-6}{doi:10.1007/978-0-387-09494-6}.
+\end{thebibliography}
+\end{document}
